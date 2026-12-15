@@ -8,6 +8,8 @@
     "build:ts": "npm --prefix packages/typescript run build",
     "test:ts": "npm --prefix packages/typescript test",
     "build:web": "npm --prefix web run build",
+    "deploy:web": "npm --prefix web run deploy",
+    "deploy:web:dry": "npm --prefix web run deploy:dry",
     "test:web": "npm --prefix web test",
     "build": "npm run build:ts && npm run build:web",
     "test": "npm run test:ts && npm run test:web"

@@ -1,3 +1,4 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
@@ -28,7 +29,10 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
-    plugins: [react()],
+    // `vite build` still produces the ordinary `dist/` used by tests and any
+    // static host. `cf build` sets its Build Output flag, so the official
+    // Cloudflare plugin emits an assets-only Worker bundle for deployment.
+    plugins: [react(), cloudflare()],
     build: {
       target: "es2022",
       sourcemap: false,

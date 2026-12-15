@@ -1,7 +1,11 @@
 # my-transit-live static dashboard
 
-A Vite + React + TypeScript + MapLibre GL JS site deployed as static assets on
-GitHub Pages. There is no backend, account system, key or analytics tracker.
+A Vite + React + TypeScript + MapLibre GL JS site deployed as **Cloudflare Workers
+Static Assets**. There is no application backend, account system, browser API key
+or analytics tracker.
+
+Production: [https://transit.duitpoket.fun](https://transit.duitpoket.fun)  
+Cloudflare fallback: [https://my-transit-live.ipo-hunter.workers.dev](https://my-transit-live.ipo-hunter.workers.dev)
 
 ## Develop and build
 
@@ -9,14 +13,34 @@ GitHub Pages. There is no backend, account system, key or analytics tracker.
 npm ci
 npm run dev       # local Vite server
 npm test          # 54 offline tests, including transport/decode/enrichment
-npm run build     # tsc --noEmit && vite build → dist/
-npm run preview   # serve dist/
+npm run build     # tsc --noEmit && vite build → Cloudflare Build Output
+npm run preview   # serve the current Cloudflare plugin build through Vite preview
 ```
 
-`VITE_BASE_PATH` is honored by `vite.config.ts`; `actions/configure-pages` supplies
-the GitHub Pages project base path during deployment. The fallback is portable
-`./`, so assets and generated data resolve under a subpath rather than assuming
-the domain root. `.env.example` documents optional settings.
+### Cloudflare deployment
+
+The typed [cloudflare.config.ts](cloudflare.config.ts) is the project's `cf`
+configuration. It declares an assets-only Worker named `my-transit-live` with a
+custom domain and no server entrypoint. `@cloudflare/vite-plugin` is part of the
+Vite config, so `npm run build` emits Cloudflare Build Output under the ignored
+`.cloudflare/output/v1/` directory and `npm run preview` serves that build.
+`cf deploy` uploads the assets from that output.
+
+```bash
+npm run deploy:dry   # typecheck, build and validate upload plan; no traffic changes
+npm run deploy       # typecheck, assets-only deploy and trigger/custom-domain setup
+```
+
+`cf` is installed from `package-lock.json` as a dev dependency. Run `cf auth whoami`
+locally first, or supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in CI.
+The `deploy-cloudflare.yml` GitHub workflow builds after main changes and after a
+successful daily data workflow; it copies generated web JSON from the orphan
+`data` branch into `public/data` before building.
+
+Optional `VITE_BASE_PATH` remains supported for hosting under a subpath; the
+Cloudflare production domain uses the portable `./` default so assets and
+`data/index.json` resolve from the site root without a build-time host secret.
+`.env.example` documents optional settings.
 
 ## Live data behavior
 
@@ -42,7 +66,7 @@ the domain root. `.env.example` documents optional settings.
 
 The default style URL is `https://tiles.openfreemap.org/styles/liberty`; override
 `VITE_MAP_STYLE_URL` to use another MapLibre style. Tile/style availability and
-terms are third-party, separate from GitHub Pages. The initial board is the
+terms are third-party, separate from Cloudflare. The initial board is the
 accessible live vehicle roster; choosing the **Map** tab loads the split MapLibre
 chunk on demand. This avoids charging every visitor the map engine's startup cost
 before they ask for it.
@@ -52,8 +76,8 @@ before they ask for it.
 `public/data/index.json` is a deliberate empty index until the pipeline publishes
 evidence. The Scorecard section reads it and any `daily-YYYY-MM-DD.json` using
 the base-aware `import.meta.env.BASE_URL`; missing/insufficient data is an explicit
-state. The production workflow copies generated `web/` JSON from the orphan
-`data` branch into `public/data` before `npm run build`. Empty or `null` metrics
+state. The Cloudflare deployment workflow copies generated `web/` JSON from the
+orphan `data` branch into `public/data` before building. Empty or `null` metrics
 are never rendered as a good performance score.
 
 ## Offline verification

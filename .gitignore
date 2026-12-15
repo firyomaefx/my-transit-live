@@ -11,6 +11,7 @@ coverage.xml
 
 node_modules/
 dist/
+.cloudflare/
 coverage/
 *.tsbuildinfo
 

@@ -6,6 +6,12 @@ punctuality archive and a static live map built from
 
 ![my-transit-live dashboard showing live Rapid Bus KL positions on a MapLibre map](docs/assets/live-board-desktop.png)
 
+**Public deployment:** [https://transit.duitpoket.fun](https://transit.duitpoket.fun)
+serves the production build from **Cloudflare Workers Static Assets**. The
+Cloudflare-provided fallback is
+[my-transit-live.ipo-hunter.workers.dev](https://my-transit-live.ipo-hunter.workers.dev).
+There is no paid add-on or Cloudflare API key in the browser.
+
 > **What is measured, and what is not.** The map fetches current vehicle positions
 > directly from data.gov.my. The archive is a rate-limited **sample**, not continuous
 > 30-second recording. An observation gap is not a missing bus. Reliability scores
@@ -23,7 +29,7 @@ punctuality archive and a static live map built from
 | Data pipeline | [pipeline](pipeline) | Serialized static refresh, bounded realtime sampling to Parquet, UTM map-matching arrival interpolation, coverage-gated OTP/EWT/ghost candidates, JSON/CSV/Parquet summaries |
 | Static dashboard | [web](web) | React + MapLibre live positions, point list fallback, data-quality notices and published scorecards; no backend or accounts |
 | Canonical registry | [config/feeds.json](config/feeds.json) | 14 logical services: 13 realtime services across **14 realtime endpoints** (Seremban A+B), plus **one static-only** Rapid Rail service. 15 static endpoints. |
-| Governance | [.github/workflows](.github/workflows) | CI, Pages deployment, schedules, idempotent data publication and tag-based trusted publishing |
+| Deployment and governance | [web/cloudflare.config.ts](web/cloudflare.config.ts), [.github/workflows](.github/workflows) | Assets-only Cloudflare Worker configured through the typed `cf` CLI; CI, scheduled data jobs and tag-based trusted publishing |
 
 ```
 data.gov.my GTFS Static ──daily 04:00 MYT──► validated schedule cache
@@ -35,7 +41,10 @@ data.gov.my GTFS-RT ──rate-limited 16 s gaps──► SDKs: decode → quali
   MapLibre map                                coverage gate → OTP / EWT / ghost candidates
                                                     │
                                                     ▼
-                                   data branch: compact JSON / CSV / Parquet → Pages
+                         data branch: compact JSON / CSV / Parquet → Cloudflare build
+                                                    │
+                                                    ▼
+                          Workers Static Assets → transit.duitpoket.fun
 ```
 
 ## Try it locally
@@ -58,8 +67,25 @@ upstream service to allow cross-origin GET requests (it did at implementation ti
 If the map style or upstream fails, the vehicle list remains usable.
 
 The default keyless map style can be changed with `VITE_MAP_STYLE_URL`; see
-[web/.env.example](web/.env.example). A third-party style is not hosted by GitHub and
+[web/.env.example](web/.env.example). A third-party style is not hosted by this project and
 its availability is outside this project's control.
+
+Deploy the built dashboard as Cloudflare Workers Static Assets with the typed
+`cf` configuration in [web/cloudflare.config.ts](web/cloudflare.config.ts):
+
+```bash
+cf auth whoami                         # confirm the target Cloudflare account
+npm --prefix web run deploy:dry        # typecheck, build and validate without traffic changes
+npm --prefix web run deploy            # build and upload assets-only Worker + custom domain trigger
+```
+
+`npm run deploy` uses the project-local, lockfile-pinned `cf` CLI. The config
+names Worker `my-transit-live`, sets the `transit.duitpoket.fun` custom domain and
+the `workers.dev` fallback, and intentionally declares no Worker entrypoint: the
+built files are uploaded as static assets. The public site reached the current
+live feed and its empty, explicitly unmeasured scorecard in browser verification.
+For unattended deployment, set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+from repository secrets; see [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
 ### Python SDK
 
@@ -199,7 +225,7 @@ pipeline/                        fetch_static, sample_realtime, aggregate_daily,
 web/                             Vite + React + TypeScript + MapLibre static app
 tests/fixtures/                  deterministic protobuf and canonical golden output
 docs/                            methodology, data dictionary, operations
-.github/workflows/               CI, static refresh, sampling, archive, Pages, release
+.github/workflows/               CI, Cloudflare deploy, static refresh, sampling, archive, release
 ```
 
 ## Contributing and scope
@@ -214,7 +240,7 @@ review on `main`; generated data is not hand-edited.
 Business goals such as GitHub stars, toolkit downloads, community-built bots,
 contributors and sustained collection uptime are measured after release. They are
 not claims baked into the product. The initial deliverable targets zero marginal
-hosting cost within public GitHub allowances, not unlimited traffic, a 99% uptime
+hosting cost within public Cloudflare and GitHub allowances, not unlimited traffic, a 99% uptime
 SLA or a first-in-Malaysia assertion. Trip updates and service alerts are not yet
 available from the upstream realtime API, and the map does not promise arrival
 times. Native apps, accounts and ads are out of scope.
