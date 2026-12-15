@@ -149,3 +149,20 @@ web/index.json
 
 The live `rapid-bus-kl` filename is an illustration of key shape, not a committed
 row. Do not interpret documentation examples as captured results.
+
+### Dashboard scorecard index (`web/index.json`)
+
+`pipeline.analytics.build_scorecard_index` projects the latest daily result for the
+static dashboard. It contains `schema_version`, `kind: "reliability-index"`,
+`status` (`empty`, `insufficient`, `partial`, `available`), `message`, `latest`,
+`days`, `thresholds` and `services[]`. Each service has `id`, `name`, `status`
+(`measured` or `insufficient`), optional `reason`, and a `metrics[]` array of
+`{id,label,value,unit,hint}`.
+
+Only gated non-null values become metrics: `otp_percent` (`%`), `ewt_minutes`
+(`minutes`, when an eligible high-frequency group exists), and
+`ghost_rate_percent` (`%`, candidates). An insufficient service has `metrics: []`
+and a reason. The committed starter index is explicitly `status: "empty"` with
+`services: []`; it is never a zero score or a synthetic sample. The frontend reads
+this file at the base-aware `data/index.json` path and also supports a fresh clone
+with no generated scores.

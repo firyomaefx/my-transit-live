@@ -545,6 +545,106 @@ def coverage_from_captures(
     }
 
 
+def build_scorecard_index(latest_result: dict[str, Any], days: list[str]) -> dict[str, Any]:
+    """Project the latest daily result into the static dashboard's index contract.
+
+    Only gated, non-null values become scorecard metrics. Insufficient feeds remain
+    listed with a reason and zero metrics so the UI can say why nothing is shown.
+    """
+    services: list[dict[str, Any]] = []
+    for feed_id, feed in latest_result.get("feeds", {}).items():
+        measured = feed.get("publication_status") == "published"
+        metrics: list[dict[str, Any]] = []
+        reason: str | None = None
+        if measured:
+            if feed.get("otp_percent") is not None:
+                metrics.append(
+                    {
+                        "id": "otp_percent",
+                        "label": "On-time stop arrivals",
+                        "value": feed["otp_percent"],
+                        "unit": "%",
+                        "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
+                    }
+                )
+            if feed.get("ewt_minutes") is not None:
+                metrics.append(
+                    {
+                        "id": "ewt_minutes",
+                        "label": "Excess wait time",
+                        "value": feed["ewt_minutes"],
+                        "unit": "minutes",
+                        "hint": "Bunching estimate on eligible high-frequency stop/direction groups.",
+                    }
+                )
+            if feed.get("ghost_rate_percent") is not None:
+                metrics.append(
+                    {
+                        "id": "ghost_rate_percent",
+                        "label": "Ghost-bus candidate rate",
+                        "value": feed["ghost_rate_percent"],
+                        "unit": "%",
+                        "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
+                    }
+                )
+        else:
+            coverage = feed.get("coverage_ratio")
+            threshold = latest_result.get("thresholds", {}).get("minimum_sampling_coverage", 0.9)
+            if coverage is not None and coverage < threshold:
+                reason = (
+                    f"Collector coverage {coverage:.4g} is below the {threshold:g} minimum; "
+                    "no punctuality score is published."
+                )
+            else:
+                minimum = latest_result.get("thresholds", {}).get("minimum_matched_arrivals", 10)
+                reason = (
+                    f"Only {feed.get('matched_arrivals', 0)} matched stop arrivals; "
+                    f"at least {minimum} are required before OTP is published."
+                )
+        services.append(
+            {
+                "id": feed_id,
+                "name": feed.get("name", feed_id),
+                "status": "measured" if measured and metrics else "insufficient",
+                "reason": reason,
+                "metrics": metrics if measured else [],
+            }
+        )
+    measured_count = sum(service["status"] == "measured" for service in services)
+    insufficient_count = len(services) - measured_count
+    if measured_count == 0:
+        status = "insufficient" if services else "empty"
+        message = (
+            "No feed passed the evidence gates yet. Metrics are withheld rather than shown as zero."
+            if services
+            else "No verified scorecard has been published yet."
+        )
+    elif insufficient_count:
+        status = "partial"
+        message = "Some feeds have sufficient evidence; others remain withheld."
+    else:
+        status = "available"
+        message = "All listed feeds passed their evidence gates for this service date."
+    latest = days[-1] if days else latest_result.get("service_date")
+    return {
+        "schema_version": "1.0.0",
+        "kind": "reliability-index",
+        "generated_at": None,
+        "status": status,
+        "message": message,
+        "latest": latest,
+        "latest_service_date": latest,
+        "days": days,
+        "services": services,
+        "thresholds": latest_result.get("thresholds", {}),
+        "note": (
+            "Only metrics that pass coverage and sample thresholds are published; "
+            "null or absent metrics mean insufficient evidence, not good performance. "
+            "Ghost figures are candidates, not confirmed cancellations."
+        ),
+    }
+
+
 def write_daily_outputs(result: dict[str, Any], output_dir: Path, *, web_dir: Path | None = None) -> dict[str, Path]:
     day = result["service_date"]
     year, month = day.split("-")[:2]
@@ -632,14 +732,12 @@ def write_daily_outputs(result: dict[str, Any], output_dir: Path, *, web_dir: Pa
         previous_days.update(path.stem.removeprefix("daily-") for path in web_dir.glob("daily-*.json"))
         previous_days.add(day)
         days = sorted(previous_days)
-        atomic_write_json(
-            index_path,
-            {
-                "schema_version": "1.0.0",
-                "kind": "reliability-index",
-                "latest": days[-1],
-                "days": days,
-                "note": "Only metrics that pass coverage and sample thresholds are published; null means insufficient data.",
-            },
-        )
+        latest_path = web_dir / f"daily-{days[-1]}.json"
+        latest_result = result
+        if latest_path.is_file():
+            try:
+                latest_result = json.loads(latest_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                latest_result = result
+        atomic_write_json(index_path, build_scorecard_index(latest_result, days))
     return paths

@@ -239,12 +239,28 @@ def test_coverage_and_output_files(synthetic, tmp_path):
     assert "rapid-bus-kl" in paths["csv"].read_text(encoding="utf-8")
     index = json.loads((web / "index.json").read_text(encoding="utf-8"))
     assert index["latest"] == "2026-12-15"
+    assert index["status"] == "available" and index["kind"] == "reliability-index"
+    assert index["services"][0]["id"] == FEED
+    assert index["services"][0]["status"] == "measured"
+    metric_ids = {m["id"] for m in index["services"][0]["metrics"]}
+    assert {"otp_percent", "ghost_rate_percent"} <= metric_ids
     assert (web / "daily-2026-12-15.json").is_file()
     # A rerun for an earlier date must not drop later published days from the index.
     later = dict(result, service_date="2026-12-16")
     write_daily_outputs(later, tmp_path / "daily", web_dir=web)
     index = json.loads((web / "index.json").read_text(encoding="utf-8"))
     assert index["days"] == ["2026-12-15", "2026-12-16"] and index["latest"] == "2026-12-16"
+    # Insufficient evidence is represented as a reason with zero metrics, never zeros as scores.
+    from pipeline.analytics import build_scorecard_index
+
+    insufficient = aggregate_daily(
+        registry, [], {FEED: bundle}, SERVICE_DATE, {FEED: 0.1}, api=replace(registry.api, minimum_matched_arrivals=1)
+    )
+    withheld = build_scorecard_index(insufficient, [SERVICE_DATE.isoformat()])
+    assert withheld["status"] == "insufficient"
+    assert withheld["services"][0]["status"] == "insufficient"
+    assert withheld["services"][0]["metrics"] == []
+    assert "below" in withheld["services"][0]["reason"]
 
 
 async def test_sampling_session_writes_parquet_manifest_and_continues_on_error(tmp_path, rapid_payload):
