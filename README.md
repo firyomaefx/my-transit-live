@@ -13,7 +13,7 @@ evidence-first reliability analytics — with a public dashboard that shows its 
   <a href="https://transit.duitpoket.fun"><img src="https://img.shields.io/badge/LIVE-transit.duitpoket.fun-13231d?style=for-the-badge&logo=cloudflare&logoColor=c8ef5a" alt="Live site: transit.duitpoket.fun" /></a>
   <a href="https://github.com/firyomaefx/my-transit-live/actions/workflows/ci.yml"><img src="https://github.com/firyomaefx/my-transit-live/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" />
-  <img src="https://img.shields.io/badge/Node.js-22%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22+" />
+  <img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22.18+" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-2f6f4e?style=flat-square" alt="Code licence: MIT" /></a>
   <a href="LICENSE-DATA"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-2f6f4e?style=flat-square" alt="Data licence: CC BY 4.0" /></a>
 </p>
@@ -30,7 +30,7 @@ evidence-first reliability analytics — with a public dashboard that shows its 
 
 [![MyTransit Live dashboard showing live Rapid Bus KL positions on a MapLibre map](docs/assets/live-board-desktop.png)](https://transit.duitpoket.fun)
 
-<p align="center"><sub><strong>Rapid Bus KL, live on the public dashboard.</strong> Select a service, inspect reported vehicles and freshness, then open the map on demand. No API key, account or backend.</sub></p>
+<p align="center"><sub><strong>MyTransit Live showing a real Rapid Bus KL snapshot.</strong> Select a service, inspect reported vehicles and freshness, then open the map on demand. No API key, account or backend.</sub></p>
 
 ## Why MyTransit Live?
 
@@ -60,7 +60,7 @@ MyTransit Live is a small, auditable toolkit for that reality:
 |---|---|
 | **[Python SDK](packages/python)** | Sync and async clients, typed models, rate limiter, protobuf normalization, atomic GTFS cache, calendar-aware trip matching and GeoJSON. |
 | **[TypeScript SDK](packages/typescript)** | Strict Zod-validated models, parity-tested decoding and normalization, canonical JSON, GeoJSON, trip matching and an async fetching client. |
-| **[Data pipeline](pipeline)** | Serialized GTFS Static refresh, bounded realtime sampling to Parquet, UTM map matching, arrival interpolation and coverage-gated OTP, EWT and ghost-bus candidates. |
+| **[Data pipeline](pipeline)** | Serialized GTFS Static refresh, bounded realtime sampling to Parquet, UTM projection, shape snapping, bracketed arrival interpolation and coverage-gated OTP, EWT and ghost-bus candidates. |
 | **[Live dashboard](web)** | React + MapLibre GL JS, accessible vehicle roster, live map, data-quality notices and evidence-gated scorecards. Ships as an assets-only Cloudflare Worker. |
 | **[Documentation](docs)** | Methodology, data dictionary, operations runbook, pilot notes and measured performance results. |
 
@@ -68,8 +68,8 @@ MyTransit Live is a small, auditable toolkit for that reality:
 
 The registry covers **14 logical services** on data.gov.my:
 
-- **13 live services** across **14 realtime endpoints** — Translink/MyBAS Seremban is
-  merged from two operator endpoints.
+- **13 live services** across **14 realtime endpoints** — BAS.MY Seremban is merged
+  from two operator endpoints (A and B).
 - **15 static GTFS endpoints**, including **Rapid Rail KL**, which is schedules-only
   upstream and is never presented as having live vehicle positions.
 - Rail and bus coverage across the Klang Valley, Penang, Perlis, Kedah, Perak,
@@ -82,46 +82,41 @@ flowchart LR
     feeds["data.gov.my<br/>GTFS Static + Realtime"] --> sdk["Python & TypeScript SDKs<br/>decode · validate · reconcile"]
     registry["Canonical registry<br/>config/feeds.json"] --> sdk
     registry --> web["Cloudflare dashboard<br/>live map + vehicle roster"]
-    sdk --> web
+    feeds --> web
     sdk --> samples["Bounded Parquet samples"]
     samples --> analytics["Coverage-gated analytics<br/>OTP · EWT · ghost candidates"]
     analytics --> data["Durable summaries<br/>JSON · CSV · Parquet"]
     data --> web
 ```
 
-The browser fetches only the selected service directly from data.gov.my. The pipeline
-is deliberately separate: it archives compact, reproducible evidence for historical
-analytics instead of pretending a free, rate-limited collector is a continuous
-recording service. See [docs/OPERATIONS.md](docs/OPERATIONS.md) for every workflow.
+The dashboard carries its own browser decoder and shares the canonical registry, not
+the SDK runtime. It fetches only the selected service directly from data.gov.my. The
+pipeline is deliberately separate: it archives compact, reproducible evidence for
+historical analytics instead of pretending a free, rate-limited collector is a
+continuous recording service. See [docs/OPERATIONS.md](docs/OPERATIONS.md) for every
+workflow.
 
 ## Project status
 
 | Area | Status |
 |---|---|
 | **Public dashboard** | **Live** at [transit.duitpoket.fun](https://transit.duitpoket.fun) on Cloudflare Workers Static Assets. Verified with real Rapid Bus KL data. |
-| **Python SDK v0.1.0** | Implemented and tested: **25 tests, 97.05% measured coverage**; wheel and source distribution build. Install from this repository; not yet on PyPI. |
+| **Python SDK v0.1.0** | Implemented and tested: **25 tests, 97.05% local coverage**; wheel and source distribution build. Install from this repository; not yet on PyPI. |
 | **TypeScript SDK v0.1.0** | Implemented and tested: **49 tests**, including byte-identical canonical output with Python. Build from this repository; not yet on npm. Static ZIP reconciliation is Python-only in v0.1. |
-| **Pipeline** | Implemented and tested: **8 offline tests**; one real capture round completed across all 13 live services. A 14-day pilot and threshold calibration are still required before publishing scores. |
+| **Pipeline** | Implemented and tested: **8 offline tests**; **one manual smoke round** on 2026-12-15 completed across all 13 live services. It is not sustained monitoring. A 14-day pilot and threshold calibration are still required before publishing scores. |
 | **Published reliability scores** | **Intentionally empty.** The dashboard shows an honest awaiting-evidence state rather than fabricated or statistically unsupported numbers. |
 | **Automation** | CI and scheduled workflow definitions are committed. Automatic Cloudflare deploys activate when repository secrets are configured; the optional historical jobs run on GitHub Actions. |
 
-### What “live” means here
-
-| Layer | What is real today | What is not claimed |
-|---|---|---|
-| Live positions | Operator-reported vehicle positions from data.gov.my, decoded in your browser. | An arrival prediction, a guarantee of vehicle accuracy or uninterrupted uptime. |
-| Data quality | Client-side freshness, future-skew and provisional service-envelope checks with visible flags. | That every operator GPS report is clean or that a provisional bbox is an official boundary. |
-| Reliability archive | A tested collector and analytics pipeline with explicit coverage and sample gates. | Continuous 30-second recording, a completed 14-day pilot or published operator rankings. |
-
-The public API permits **4 requests per minute**. Respecting that limit means a full
-round of 14 realtime endpoints takes about **3.7 minutes**. The dashboard requests
-only the chosen service with a minimum 30-second interval; the collector never runs
-parallel requests to disguise the limit. Read the [methodology](docs/METHODOLOGY.md)
-and [pilot notes](docs/PILOT_NOTES.md) before using any derived number.
+Live positions are operator-reported and shown with freshness and provisional
+boundary checks — not as arrival predictions. The archive is a bounded sample, not
+sustained monitoring. data.gov.my publishes a **4 requests/minute** limit: respecting
+it makes one round of 14 realtime endpoints take about **3.7 minutes**. The dashboard
+requests only the chosen service at least 30 seconds apart, and the collector never
+runs parallel requests to disguise the limit.
 
 ## Quick start
 
-Prerequisites: Python **3.11+**, [uv](https://docs.astral.sh/uv/), Node.js **22+** with
+Prerequisites: Python **3.11+**, [uv](https://docs.astral.sh/uv/), Node.js **22.18+** with
 npm, and Git. Commands below use the macOS/Linux virtualenv path; on Windows use
 `.venv\Scripts\python.exe` instead of `.venv/bin/python`.
 
@@ -231,7 +226,9 @@ collector coverage, and it records that coverage next to every result.
 5. **Publish only after the gate.** Initial provisional thresholds are:
    - **OTP:** ≥ 0.90 collector coverage and ≥ 10 matched arrivals; on-time means an
      arrival from 60 seconds early to 300 seconds late.
-   - **EWT:** eligible high-frequency stop/direction groups with ≥ 5 observed headways.
+   - **EWT:** eligible high-frequency stop/direction groups (positive median scheduled
+     headway ≤ 15 minutes) with ≥ 5 observed headways; grouped headway-weighted excess
+     wait time.
    - **Ghost-bus candidates:** active trips without an eligible trajectory only at
      adequate coverage — a candidate for review, not a confirmed cancellation.
 
@@ -249,9 +246,11 @@ Field-level shapes live in **[docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)*
 .venv/bin/python -m pipeline.fetch_static --feed rapid-bus-kl
 
 # Aggregate a completed service date into summaries and the web scorecard index.
-.venv/bin/python -m pipeline.aggregate_daily --date 2026-12-15 --captures captures \
+.venv/bin/python -m pipeline.aggregate_daily --date YYYY-MM-DD --captures captures \
   --output data/daily --web-dir web/public/data
 ```
+
+Replace `YYYY-MM-DD` with the service date you sampled.
 
 For the three scheduled daily collection windows, artifact handling and recovery
 procedures, see [docs/OPERATIONS.md](docs/OPERATIONS.md).
@@ -265,9 +264,11 @@ with the Cloudflare-provided fallback
 - **Private by design.** No accounts, ads, application backend or tracker. Live
   vehicle requests go from the browser to the official API for the chosen service.
 - **Fast first paint.** The accessible live vehicle roster is the initial view;
-  selecting **Map** loads MapLibre on demand. Local Lighthouse: **99 performance,
-  100 accessibility, 100 best practices**. The public edge run and its third-party
-  influences are reported in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+  selecting **Map** loads MapLibre on demand. Local Lighthouse scored **99
+  performance / 100 accessibility / 100 best practices**. The public edge run scored
+  **90 / 100 / 82**; its lower best-practices score came from deprecated APIs in
+  Cloudflare's injected challenge script, not application code. Both measurements
+  and their caveats are reported in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 - **Honest failure states.** HTTP 429, timeouts, malformed data or a failed map produce
   clear notices and a usable fallback. The app never substitutes sample vehicles for
   a failed live request. Rapid Rail KL shows schedules-only with no realtime request.
@@ -276,9 +277,9 @@ with the Cloudflare-provided fallback
   `cf` CLI builds and deploys it.
 
 ```bash
-cf auth whoami                    # confirm the target Cloudflare account
-npm --prefix web run deploy:dry   # typecheck + build + validate; no traffic changes
-npm --prefix web run deploy       # deploy and apply the custom-domain trigger
+npm --prefix web exec -- cf auth whoami  # repo-local cf; confirm the target account
+npm --prefix web run deploy:dry          # typecheck + build + validate; no traffic changes
+npm --prefix web run deploy              # deploy and apply the custom-domain trigger
 ```
 
 [deploy-cloudflare.yml](.github/workflows/deploy-cloudflare.yml) runs the same deploy
