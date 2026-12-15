@@ -27,7 +27,9 @@ All cron times are UTC; Malaysia is UTC+8 with no daylight saving.
 - `deploy-cloudflare.yml`: on main pushes affecting the dashboard, after a
   successful `daily-archive.yml` run, or by manual dispatch. It merges generated
   web JSON from `data`, runs the locked `npm run deploy`, uploads an assets-only
-  Worker through the project-pinned `cf` CLI and attaches the custom domain.
+  Worker through the project-pinned `cf` CLI and attaches the custom domain. If
+  the Cloudflare repository secrets are not set, a notice is emitted and the
+  upload steps are skipped without failing or disturbing the current deployment.
 
 Cloudflare Workers Static Assets serves the public site without a server process;
 no paid add-on was enabled. Cloudflare and GitHub account quotas still apply.

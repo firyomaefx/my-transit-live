@@ -35,7 +35,9 @@ npm run deploy       # typecheck, assets-only deploy and trigger/custom-domain s
 locally first, or supply `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in CI.
 The `deploy-cloudflare.yml` GitHub workflow builds after main changes and after a
 successful daily data workflow; it copies generated web JSON from the orphan
-`data` branch into `public/data` before building.
+`data` branch into `public/data` before building. When the two Cloudflare
+repository secrets are absent, the workflow records a notice and skips the upload
+without failing; the current public deployment stays unchanged.
 
 Optional `VITE_BASE_PATH` remains supported for hosting under a subpath; the
 Cloudflare production domain uses the portable `./` default so assets and
