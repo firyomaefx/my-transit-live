@@ -19,6 +19,7 @@ evidence-first reliability analytics — with a public dashboard that shows its 
 </p>
 
 [**Open the live board →**](https://transit.duitpoket.fun) &nbsp;·&nbsp;
+[GitHub](https://github.com/firyomaefx/my-transit-live) &nbsp;·&nbsp;
 [Quick start](#quick-start) &nbsp;·&nbsp;
 [SDKs](#sdks) &nbsp;·&nbsp;
 [Methodology](docs/METHODOLOGY.md) &nbsp;·&nbsp;

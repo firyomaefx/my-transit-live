@@ -142,12 +142,19 @@ Source of truth:
 5. **Incorrect calculation:** preserve the affected inputs, add a regression fixture,
    fix, rerun the service date, and document the correction. Do not rewrite history.
 
-## Organization publication prerequisites
+## GitHub publication and ownership
 
-The public dashboard is already served by Cloudflare and does not depend on GitHub
-repository publication. To enable the optional scheduled data pipeline and CI,
-the GitHub login must have permission to create/configure
-`MyTransit/my-transit-live`. If it does not, do not publish under another owner.
-PyPI/npm trusted publishing requires owner configuration in each registry before
-the tag workflow can release. The Cloudflare deployment workflow also requires
-the account token secrets described above before it can run unattended.
+The public repository is
+[firyomaefx/my-transit-live](https://github.com/firyomaefx/my-transit-live), with
+`main` and the orphan `data` branch pushed. The authenticated account was
+`firyomaefx`; GitHub refused organization creation under `MyTransit`, so the
+repository was published from the available account at the user's request. If it
+is transferred to another owner or organization, update the README badge URLs and
+any hard-coded owner references; Git remotes and GitHub workflow URLs follow the
+new home. The Cloudflare deployment does not depend on repository ownership.
+
+CI runs on pushes to `main`. The historical collection workflows are committed and
+scheduled, but their first scheduled observations and a 14-day pilot still need
+review. The Cloudflare deployment workflow waits for the account token secrets
+described above before uploading automatically. PyPI/npm trusted publishing
+requires owner configuration in each registry before the tag workflow can release.
