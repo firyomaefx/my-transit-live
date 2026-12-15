@@ -1,0 +1,10 @@
+# Default maintainers own architecture, decoding, analytics, workflows and releases.
+* @MyTransit/maintainers
+
+# Registry, city views and docs are intended extension points; maintainer review
+# still applies through the protected main branch until additional owners are added.
+/config/ @MyTransit/maintainers
+/packages/python/src/my_transit_live/normalize.py @MyTransit/maintainers
+/packages/typescript/src/ @MyTransit/maintainers
+/pipeline/analytics.py @MyTransit/maintainers
+/.github/workflows/ @MyTransit/maintainers

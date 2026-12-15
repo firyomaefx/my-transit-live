@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Data source support
+    url: https://developer.data.gov.my/realtime-api/gtfs-realtime
+    about: Official data.gov.my API and feed documentation

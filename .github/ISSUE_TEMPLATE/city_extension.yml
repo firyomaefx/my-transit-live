@@ -1,0 +1,37 @@
+name: City or route data improvement
+description: Add a service, refine a provisional bounding box, or improve a city view
+title: "[data] "
+labels: ["good first issue", "data"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Contribution kind
+      options:
+        - Add or update service in config/feeds.json
+        - Refine city bounding box
+        - Improve a frontend city view
+        - Documentation or example
+  - type: input
+    id: source
+    attributes:
+      label: Authoritative source URL
+      description: Official endpoint/docs, stop extents evidence, or reviewed service area
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed change and evidence
+      description: Include coordinates/reasoning if changing a bbox; do not paste personal data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Scope acknowledgement
+      options:
+        - label: This change does not overload a static-only service as realtime.
+          required: true
+        - label: I did not invent route, coverage or punctuality claims.
+          required: true

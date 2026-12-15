@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1ebdf" />
+    <meta
+      name="description"
+      content="MyTransit Live shows live vehicle positions from Malaysia's official open GTFS-Realtime feeds, straight from data.gov.my. Choose a service and watch the network move."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>MyTransit Live — Malaysia's transit, in motion</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width: 42rem; margin: 4rem auto; padding: 0 1.5rem; font-family: Georgia, serif; color: #17251f">
+        <h1>MyTransit Live needs JavaScript</h1>
+        <p>
+          This dashboard decodes GTFS-Realtime protobuf feeds in your browser. Enable JavaScript to view live
+          vehicle positions from data.gov.my.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": null,
+  "status": "empty",
+  "message": "No verified scorecard has been published yet.",
+  "summary": {
+    "services_total": 14,
+    "services_live": 13,
+    "services_measured": 0,
+    "services_insufficient": 0
+  },
+  "services": [],
+  "thresholds": {
+    "stale_after_seconds": 120,
+    "future_skew_seconds": 60,
+    "minimum_sampling_coverage": 0.9,
+    "minimum_ewt_headways": 5
+  },
+  "note": "Initial empty metadata. Service-level metrics are added here only after sufficient measured evidence exists. No performance claims or scores are made in this file."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "my-transit-live-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open Malaysian live transit toolkit, sampling pipeline and static map",
+  "license": "MIT",
+  "scripts": {
+    "build:ts": "npm --prefix packages/typescript run build",
+    "test:ts": "npm --prefix packages/typescript test",
+    "build:web": "npm --prefix web run build",
+    "test:web": "npm --prefix web test",
+    "build": "npm run build:ts && npm run build:web",
+    "test": "npm run test:ts && npm run test:web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

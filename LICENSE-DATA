@@ -1,0 +1,18 @@
+Data and derived datasets: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright and attribution: Public Sector Open Data, Government of Malaysia
+(data.gov.my) and the transport operators named in each feed record. The
+upstream GTFS Static and GTFS Realtime feeds are published under CC BY 4.0.
+
+You may share and adapt the derived data for any purpose provided you give
+appropriate credit, link to the licence, and indicate if changes were made.
+Do not imply endorsement by data.gov.my or any operator. Raw upstream data is
+not relicensed by this repository; the MIT licence applies to software only.
+
+Derived outputs include, but are not limited to, normalized observation
+shards, interpolated arrivals, daily reliability summaries, and the served
+web data. A suggested attribution is:
+
+  Transit data: data.gov.my and the named transport operators (CC BY 4.0).
+  Derived by my-transit-live; observations are best-effort and may be incomplete.
