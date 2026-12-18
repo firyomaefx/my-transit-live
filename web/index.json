@@ -1,13 +1,14 @@
 {
   "days": [
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "generated_at": null,
   "kind": "reliability-index",
-  "latest": "2026-12-17",
-  "latest_service_date": "2026-12-17",
-  "message": "Some feeds have sufficient evidence; others remain withheld.",
+  "latest": "2026-12-18",
+  "latest_service_date": "2026-12-18",
+  "message": "No feed passed the evidence gates yet. Metrics are withheld rather than shown as zero.",
   "note": "Only metrics that pass coverage and sample thresholds are published; null or absent metrics mean insufficient evidence, not good performance. Ghost figures are candidates, not confirmed cancellations.",
   "schema_version": "1.0.0",
   "services": [
@@ -15,229 +16,95 @@
       "id": "ktmb",
       "metrics": [],
       "name": "KTMB",
-      "reason": "Only 0 matched stop arrivals; at least 10 are required before OTP is published.",
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-alor-setar",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 18.453
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 15.92
-        }
-      ],
+      "metrics": [],
       "name": "BAS.MY Alor Setar",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "mybas-ipoh",
       "metrics": [],
       "name": "BAS.MY Ipoh",
-      "reason": "Only 0 matched stop arrivals; at least 10 are required before OTP is published.",
+      "reason": "Collector coverage 0.6756 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-johor",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 29.117
-        },
-        {
-          "hint": "Bunching estimate on eligible high-frequency stop/direction groups.",
-          "id": "ewt_minutes",
-          "label": "Excess wait time",
-          "unit": "minutes",
-          "value": 18.297
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 26.038
-        }
-      ],
+      "metrics": [],
       "name": "BAS.MY Johor Bahru",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "mybas-kangar",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 6.942
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 10.204
-        }
-      ],
+      "metrics": [],
       "name": "BAS.MY Kangar",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6827 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "mybas-kota-bharu",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 25.7
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 12.5
-        }
-      ],
+      "metrics": [],
       "name": "BAS.MY Kota Bharu",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "mybas-kuala-terengganu",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 5.044
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 12.5
-        }
-      ],
+      "metrics": [],
       "name": "BAS.MY Kuala Terengganu",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "mybas-kuching",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 19.009
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 8.387
-        }
-      ],
+      "metrics": [],
       "name": "BAS.MY Kuching",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "mybas-melaka",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 21.406
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 70.334
-        }
-      ],
+      "metrics": [],
       "name": "BAS.MY Melaka",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "mybas-seremban",
       "metrics": [],
       "name": "BAS.MY Seremban (two operators)",
-      "reason": "Only 0 matched stop arrivals; at least 10 are required before OTP is published.",
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "rapid-bus-kl",
-      "metrics": [
-        {
-          "hint": "Matched arrivals within -60 s to +300 s of schedule, gated by coverage.",
-          "id": "otp_percent",
-          "label": "On-time stop arrivals",
-          "unit": "%",
-          "value": 5.452
-        },
-        {
-          "hint": "Bunching estimate on eligible high-frequency stop/direction groups.",
-          "id": "ewt_minutes",
-          "label": "Excess wait time",
-          "unit": "minutes",
-          "value": 54.134
-        },
-        {
-          "hint": "Active trips with no eligible trajectory sample at adequate collector coverage; candidates, not confirmed cancellations.",
-          "id": "ghost_rate_percent",
-          "label": "Ghost-bus candidate rate",
-          "unit": "%",
-          "value": 62.826
-        }
-      ],
+      "metrics": [],
       "name": "Rapid Bus KL",
-      "reason": null,
-      "status": "measured"
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "status": "insufficient"
     },
     {
       "id": "rapid-bus-mrtfeeder",
       "metrics": [],
       "name": "MRT Feeder Bus",
-      "reason": "Only 0 matched stop arrivals; at least 10 are required before OTP is published.",
+      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "rapid-bus-penang",
       "metrics": [],
       "name": "Rapid Bus Penang",
-      "reason": "Only 0 matched stop arrivals; at least 10 are required before OTP is published.",
+      "reason": "Collector coverage 0.6827 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     }
   ],
-  "status": "partial",
+  "status": "insufficient",
   "thresholds": {
     "high_frequency_headway_seconds": 900,
     "minimum_ewt_headways": 5,
