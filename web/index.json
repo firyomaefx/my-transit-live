@@ -6,12 +6,13 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
   "generated_at": null,
   "kind": "reliability-index",
-  "latest": "2026-12-22",
-  "latest_service_date": "2026-12-22",
+  "latest": "2026-12-23",
+  "latest_service_date": "2026-12-23",
   "message": "No feed passed the evidence gates yet. Metrics are withheld rather than shown as zero.",
   "note": "Only metrics that pass coverage and sample thresholds are published; null or absent metrics mean insufficient evidence, not good performance. Ghost figures are candidates, not confirmed cancellations.",
   "schema_version": "1.0.0",
@@ -20,91 +21,91 @@
       "id": "ktmb",
       "metrics": [],
       "name": "KTMB",
-      "reason": "Collector coverage 0.6756 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-alor-setar",
       "metrics": [],
       "name": "BAS.MY Alor Setar",
-      "reason": "Collector coverage 0.6756 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-ipoh",
       "metrics": [],
       "name": "BAS.MY Ipoh",
-      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6471 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-johor",
       "metrics": [],
       "name": "BAS.MY Johor Bahru",
-      "reason": "Collector coverage 0.6827 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6471 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-kangar",
       "metrics": [],
       "name": "BAS.MY Kangar",
-      "reason": "Collector coverage 0.6756 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-kota-bharu",
       "metrics": [],
       "name": "BAS.MY Kota Bharu",
-      "reason": "Collector coverage 0.6827 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.64 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-kuala-terengganu",
       "metrics": [],
       "name": "BAS.MY Kuala Terengganu",
-      "reason": "Collector coverage 0.6791 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-kuching",
       "metrics": [],
       "name": "BAS.MY Kuching",
-      "reason": "Collector coverage 0.6827 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.64 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-melaka",
       "metrics": [],
       "name": "BAS.MY Melaka",
-      "reason": "Collector coverage 0.6684 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6471 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "mybas-seremban",
       "metrics": [],
       "name": "BAS.MY Seremban (two operators)",
-      "reason": "Collector coverage 0.6756 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "rapid-bus-kl",
       "metrics": [],
       "name": "Rapid Bus KL",
-      "reason": "Collector coverage 0.6756 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "rapid-bus-mrtfeeder",
       "metrics": [],
       "name": "MRT Feeder Bus",
-      "reason": "Collector coverage 0.6756 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     },
     {
       "id": "rapid-bus-penang",
       "metrics": [],
       "name": "Rapid Bus Penang",
-      "reason": "Collector coverage 0.672 is below the 0.9 minimum; no punctuality score is published.",
+      "reason": "Collector coverage 0.6436 is below the 0.9 minimum; no punctuality score is published.",
       "status": "insufficient"
     }
   ],
