@@ -1,0 +1,177 @@
+service_date,feed_id,city,mode,route_id,coverage_ratio,coverage_adequate,publication_status,scheduled_trips,observed_trips,ghost_candidates,ghost_rate_percent,matched_arrivals,on_time_arrivals,early_arrivals,late_arrivals,otp_percent,ewt_minutes,ewt_headways,ewt_stop_groups
+2026-12-26,mybas-johor,Johor Bahru,BUS,J100CWLMYJB,0.682667,False,insufficient_data,65,44,,,495,121,186,188,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J10CWLMYJB,0.682667,False,insufficient_data,110,80,,,3175,540,784,1851,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J11CWLMYJB,0.682667,False,insufficient_data,75,52,,,2217,718,145,1354,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J13CWLMYJB,0.682667,False,insufficient_data,109,59,,,991,368,575,48,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J15CWLMYJB,0.682667,False,insufficient_data,118,69,,,916,457,316,143,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J16CWLMYJB,0.682667,False,insufficient_data,58,38,,,1277,277,712,288,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J200CWLMYJB,0.682667,False,insufficient_data,17,10,,,158,36,120,2,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J205CWLMYJB,0.682667,False,insufficient_data,58,34,,,864,365,332,167,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J20CWLMYJB,0.682667,False,insufficient_data,71,47,,,1686,491,42,1153,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J21CWLMYJB,0.682667,False,insufficient_data,114,68,,,2195,503,978,714,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J22CWLMYJB,0.682667,False,insufficient_data,75,50,,,2084,467,160,1457,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J300CWLMYJB,0.682667,False,insufficient_data,120,69,,,1012,498,469,45,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J30CWLMYJB,0.682667,False,insufficient_data,149,98,,,3990,1969,1565,456,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J31CWLMYJB,0.682667,False,insufficient_data,107,79,,,5559,552,4946,61,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J32CWLMYJB,0.682667,False,insufficient_data,216,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J33CWLMYJB,0.682667,False,insufficient_data,63,42,,,1689,753,100,836,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J34CWLMYJB,0.682667,False,insufficient_data,112,69,,,1310,612,48,650,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J40CWLMYJB,0.682667,False,insufficient_data,44,33,,,1425,141,1275,9,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J42CWLMYJB,0.682667,False,insufficient_data,19,9,,,211,49,10,152,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J44CWLMYJB,0.682667,False,insufficient_data,28,16,,,363,13,350,0,,,0,0
+2026-12-26,mybas-johor,Johor Bahru,BUS,J50CWLMYJB,0.682667,False,insufficient_data,54,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M100CWLMYMK,0.679111,False,insufficient_data,79,29,,,544,27,45,472,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M101CWLMYMK,0.679111,False,insufficient_data,25,12,,,112,30,18,64,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M10ACWLMYMK,0.679111,False,insufficient_data,32,10,,,177,63,108,6,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M10BCWLMYMK,0.679111,False,insufficient_data,16,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M11CWLMYMK,0.679111,False,insufficient_data,29,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M12CWLMYMK,0.679111,False,insufficient_data,29,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M13CWLMYMK,0.679111,False,insufficient_data,28,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M14CWLMYMK,0.679111,False,insufficient_data,28,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M15CWLMYMK,0.679111,False,insufficient_data,28,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M16CWLMYMK,0.679111,False,insufficient_data,28,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M17CWLMYMK,0.679111,False,insufficient_data,28,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M20CWLMYMK,0.679111,False,insufficient_data,31,22,,,1295,152,481,662,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M20XCWLMYMK,0.679111,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M21CWLMYMK,0.679111,False,insufficient_data,26,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M21XCWLMYMK,0.679111,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M22CWLMYMK,0.679111,False,insufficient_data,29,23,,,1058,276,546,236,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M23CWLMYMK,0.679111,False,insufficient_data,30,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M23XCWLMYMK,0.679111,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M30CWLMYMK,0.679111,False,insufficient_data,10,6,,,269,143,42,84,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M31CWLMYMK,0.679111,False,insufficient_data,10,7,,,320,97,31,192,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M32CWLMYMK,0.679111,False,insufficient_data,28,17,,,588,217,48,323,,,0,0
+2026-12-26,mybas-melaka,Melaka,BUS,M33CWLMYMK,0.679111,False,insufficient_data,12,6,,,168,3,165,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,B1000,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P0010,0.682667,False,insufficient_data,8,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P0020,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P0030,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P0040,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P0050,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P0060,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P1010,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P1020,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P1030,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P1060,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,P1080,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S0030,0.682667,False,insufficient_data,9,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S0040,0.682667,False,insufficient_data,17,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S0060,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S0070,0.682667,False,insufficient_data,8,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1030,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1040,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1050,0.682667,False,insufficient_data,15,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1060,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1070,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1140,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1170,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1190,0.682667,False,insufficient_data,15,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1390,0.682667,False,insufficient_data,12,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S1490,0.682667,False,insufficient_data,12,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S2060,0.682667,False,insufficient_data,14,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S4020,0.682667,False,insufficient_data,6,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S4050,0.682667,False,insufficient_data,7,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S4070,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S4080,0.682667,False,insufficient_data,7,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,S6060,0.682667,False,insufficient_data,7,6,,,4,0,2,2,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2000,0.682667,False,insufficient_data,1,1,,,12,0,0,12,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2010,0.682667,False,insufficient_data,18,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2020,0.682667,False,insufficient_data,3,2,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2220,0.682667,False,insufficient_data,3,1,,,49,0,0,49,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2230,0.682667,False,insufficient_data,7,5,,,36,0,0,36,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2240,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2500,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T2510,0.682667,False,insufficient_data,4,2,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T3008,0.682667,False,insufficient_data,4,3,,,82,20,0,62,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T3018,0.682667,False,insufficient_data,16,7,,,105,0,0,105,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T3028,0.682667,False,insufficient_data,14,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T3030,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T3048,0.682667,False,insufficient_data,4,3,,,24,0,0,24,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T3500,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T3510,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T4001,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T4068,0.682667,False,insufficient_data,4,3,,,403,19,202,182,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T4069,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T4508,0.682667,False,insufficient_data,14,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T5121,0.682667,False,insufficient_data,7,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T5718,0.682667,False,insufficient_data,4,3,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T5800,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T5810,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T6000,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T6010,0.682667,False,insufficient_data,10,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T6030,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T6040,0.682667,False,insufficient_data,9,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T6050,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T6400,0.682667,False,insufficient_data,6,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7158,0.682667,False,insufficient_data,4,2,,,19,0,8,11,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7190,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7210,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7220,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7250,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7280,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7290,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7530,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7548,0.682667,False,insufficient_data,3,2,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7568,0.682667,False,insufficient_data,6,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7620,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7640,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7650,0.682667,False,insufficient_data,2,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7740,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7760,0.682667,False,insufficient_data,3,1,,,44,0,44,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7790,0.682667,False,insufficient_data,6,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7800,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7810,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7820,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7860,0.682667,False,insufficient_data,5,4,,,176,38,9,129,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7870,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7880,0.682667,False,insufficient_data,10,3,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7890,0.682667,False,insufficient_data,5,1,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7900,0.682667,False,insufficient_data,12,4,,,38,0,0,38,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T7910,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,T8500,0.682667,False,insufficient_data,7,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U1510,0.682667,False,insufficient_data,14,5,,,268,12,82,174,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U1708,0.682667,False,insufficient_data,1,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U1710,0.682667,False,insufficient_data,22,10,,,798,0,29,769,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U1730,0.682667,False,insufficient_data,8,5,,,989,0,242,747,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U1800,0.682667,False,insufficient_data,6,2,,,43,0,0,43,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U1900,0.682667,False,insufficient_data,24,14,,,1131,2,1128,1,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2000,0.682667,False,insufficient_data,3,2,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2018,0.682667,False,insufficient_data,2,1,,,149,0,149,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2020,0.682667,False,insufficient_data,12,5,,,775,0,304,471,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2200,0.682667,False,insufficient_data,24,14,,,803,77,270,456,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2220,0.682667,False,insufficient_data,1,1,,,5,0,0,5,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2500,0.682667,False,insufficient_data,22,11,,,684,20,235,429,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2510,0.682667,False,insufficient_data,3,1,,,12,0,12,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2538,0.682667,False,insufficient_data,3,3,,,48,4,3,41,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U2548,0.682667,False,insufficient_data,3,2,,,30,0,0,30,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U3000,0.682667,False,insufficient_data,10,5,,,239,13,30,196,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U3020,0.682667,False,insufficient_data,1,1,,,8,0,0,8,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U3030,0.682667,False,insufficient_data,6,3,,,1,0,0,1,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U4000,0.682667,False,insufficient_data,7,2,,,6,0,0,6,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U4200,0.682667,False,insufficient_data,6,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U4210,0.682667,False,insufficient_data,13,5,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U4500,0.682667,False,insufficient_data,20,3,,,136,0,136,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U5410,0.682667,False,insufficient_data,4,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U5800,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U5810,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U5900,0.682667,False,insufficient_data,13,3,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U6000,0.682667,False,insufficient_data,40,15,,,528,10,229,289,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U6028,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U6400,0.682667,False,insufficient_data,28,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U6418,0.682667,False,insufficient_data,4,3,,,89,0,0,89,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U6500,0.682667,False,insufficient_data,6,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U6510,0.682667,False,insufficient_data,3,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U6520,0.682667,False,insufficient_data,5,0,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7508,0.682667,False,insufficient_data,13,7,,,598,6,119,473,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7510,0.682667,False,insufficient_data,17,9,,,281,37,49,195,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7520,0.682667,False,insufficient_data,16,11,,,575,0,0,575,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7538,0.682667,False,insufficient_data,13,3,,,225,29,0,196,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7548,0.682667,False,insufficient_data,1,1,,,45,0,0,45,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7700,0.682667,False,insufficient_data,13,2,,,63,0,63,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7718,0.682667,False,insufficient_data,4,3,,,166,0,0,166,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7720,0.682667,False,insufficient_data,21,11,,,815,75,72,668,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7800,0.682667,False,insufficient_data,19,11,,,728,53,140,535,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7828,0.682667,False,insufficient_data,6,5,,,97,0,47,50,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U7830,0.682667,False,insufficient_data,4,2,,,0,0,0,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U8210,0.682667,False,insufficient_data,3,2,,,276,0,276,0,,,0,0
+2026-12-26,rapid-bus-kl,Kuala Lumpur,BUS,U8220,0.682667,False,insufficient_data,2,2,,,0,0,0,0,,,0,0
